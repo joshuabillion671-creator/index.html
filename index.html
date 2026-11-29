@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta name="monetag" content="50bbc279e270244670f3f35f30a38cff">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Maison Weekly</title>
+<style>
+:root{--ink:#f5f2ea;--red:#d9b26a;--paper:#141414;--bg:#0a0a0a;--mu:#b5b0a4;--line:#3a3a3a}
+*{box-sizing:border-box;margin:0}
+html{font-size:18px;touch-action:manipulation}
+.srow{display:flex;gap:8px;margin-bottom:8px}.srow #q{margin:0;flex:1;min-width:0}.srow .tb{flex:none;white-space:nowrap}.tb.on{border-color:var(--red);color:var(--red)}#cty{flex:1;min-width:0;padding:12px 8px;border:2px solid var(--line);border-radius:8px;background:#1b1b1b;color:var(--ink);font-size:1rem}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;padding-bottom:env(safe-area-inset-bottom,0px)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:3px solid var(--line);padding:env(safe-area-inset-top,0px) 12px 0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0}
+h1{font-size:1.3rem;letter-spacing:.08em;color:var(--red);text-align:center;flex:1;line-height:1.1}
+.tb{padding:12px 14px;border:2px solid var(--line);background:var(--paper);font:700 1rem system-ui,sans-serif;border-radius:8px;min-height:52px}
+#q{width:100%;padding:14px;border:2px solid var(--line);border-radius:8px;font-size:1rem;background:#1b1b1b;margin-bottom:8px}
+.tabs{display:flex;overflow-x:auto;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;white-space:nowrap;padding:14px 12px;border:0;border-top:3px solid transparent;background:none;color:var(--ink);font:700 .9rem system-ui,sans-serif;letter-spacing:.02em}
+.tabs button.on{border-top-color:var(--red);color:var(--red)}
+#err{display:none;margin:12px;padding:16px;background:#fff3cd;color:#111;border:2px solid #7a5b00;font:1.05rem system-ui,sans-serif;text-align:center}
+h2.sec{font-size:1.7rem;padding:20px 14px 6px}
+#main{display:grid;grid-template-columns:1fr;gap:22px;padding:14px;max-width:1000px;margin:auto}
+@media(min-width:760px){#main{grid-template-columns:1fr 1fr}}
+.msg{grid-column:1/-1;font-size:1.3rem;padding:20px 0}
+.cv{position:relative;aspect-ratio:4/5;background:linear-gradient(120deg,#1a1a1a,#2a2a2a,#1a1a1a);background-size:200% 100%;animation:sh 1.6s infinite;border:3px solid var(--line);overflow:hidden;cursor:pointer;box-shadow:0 10px 24px #000a;transition:transform .3s}
+.cv:hover{transform:translateY(-4px)}
+.cv img{position:absolute;inset:0}
+@keyframes sh{to{background-position:-200% 0}}
+.ct{position:absolute;inset:0;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;color:#fff;background:linear-gradient(transparent 40%,#000d)}
+.ct small{font:700 1rem system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#ffd166}
+.ct b{font-size:2rem;line-height:1.05;text-shadow:0 2px 10px #000}
+.ct span{font:1.1rem system-ui,sans-serif}
+.ht{position:absolute;top:10px;right:10px;width:56px;height:56px;border-radius:50%;border:2px solid #fff;background:#000a;color:#fff;font-size:1.8rem}
+.ht.on{color:#ff5d73}
+#rd{position:fixed;inset:0;z-index:20;background:var(--paper);overflow-y:auto;display:none;padding-bottom:96px}
+#rd.on{display:block;animation:open .7s ease;transform-origin:left center}
+@keyframes open{from{transform:perspective(1400px) rotateY(-80deg);opacity:0}to{transform:none;opacity:1}}
+.rb{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:var(--paper);border-bottom:3px solid var(--line)}
+.sheet{max-width:760px;margin:auto}
+.sheet.n{transform-origin:left center;animation:tn .5s ease both}
+.sheet.p{transform-origin:right center;animation:tp .5s ease both}
+@keyframes tn{from{transform:perspective(1400px) rotateY(-60deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes tp{from{transform:perspective(1400px) rotateY(60deg);opacity:0}to{transform:none;opacity:1}}
+.ph{aspect-ratio:4/3;background:#222}
+.cr{padding:8px 16px;font:1rem system-ui,sans-serif;color:var(--mu)}
+.cr a{color:var(--ink)}
+.sheet h3{font-size:2rem;line-height:1.12;padding:10px 16px 6px;color:var(--red)}
+.sheet p.t{font-size:1.08rem;line-height:1.75;padding:8px 16px}
+.mn{font:700 1rem system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:14px 16px 0}
+.ctl{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#141414f2;border-top:1px solid var(--line)}
+.ctl button{flex:1;white-space:nowrap;padding:10px 6px;border:2px solid var(--line);background:var(--red);color:#111;font:700 1rem system-ui,sans-serif;border-radius:10px;min-height:48px}
+.ctl button:disabled{background:#2a2a2a;color:#777}
+#pn{width:3.6em;padding:8px;border:2px solid var(--line);border-radius:6px;background:#1b1b1b;color:var(--ink);font-size:1rem;text-align:center}
+.pn{font:700 .95rem system-ui,sans-serif;text-align:center;line-height:1.9}
+.ph.wk img{object-fit:contain;background:#222}
+.sheet .cr.d{font-style:italic}
+.cg{grid-template-columns:1fr 1fr!important}
+.ctile{min-height:84px;display:flex;align-items:flex-end;padding:12px;border:2px solid var(--line);background:linear-gradient(160deg,#242424,#0f0f0f);font:700 1.05rem Georgia,serif;cursor:pointer;color:var(--ink);word-break:break-word}
+.ctile:hover{border-color:var(--red)}
+#ctb{flex:none;white-space:nowrap;font-size:.95rem}
+.tb.on{border-color:var(--red);color:var(--red)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#intro{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,#2b2210,#000 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .8s;overflow:hidden}
+#intro.out{opacity:0;pointer-events:none}
+.deck{position:relative;width:min(62vw,270px);aspect-ratio:4/5.2;perspective:1100px}
+.mc{position:absolute;inset:0;border:3px solid #d9b26a;overflow:hidden;opacity:0;transform:rotateY(75deg) translateX(60px) scale(.9);transform-origin:left center;transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 40px #d9b26a44}
+.mc img{position:absolute;inset:0}
+.mc.on{opacity:1;transform:none;z-index:2}
+.mc.off{opacity:0;transform:rotateY(-80deg) translateX(-50px) scale(.95);z-index:1}
+#intro h2{font-size:1.7rem;letter-spacing:.2em;color:#d9b26a;text-align:center;animation:rise 1.4s .3s ease both}
+#intro p{font:1rem system-ui,sans-serif;color:#ddd;letter-spacing:.14em;text-align:center;animation:rise 1.4s 1.6s ease both;margin-top:-22px}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.ibar{width:min(70vw,300px);height:4px;background:#333}
+.ibar i{display:block;height:100%;background:#d9b26a;animation:fill 7s linear forwards}
+@keyframes fill{from{width:0}to{width:100%}}
+#skip{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px}
+</style></head><body>
+<div id="intro" aria-label="Welcome"><button class="tb" id="skip">Skip</button>
+<div class="deck" id="deck"></div>
+<h2>MAISON WEEKLY</h2><p>FURNITURE · FASHION · FOOD</p><div class="ibar"><i></i></div></div>
+
+<header>
+ <div class="top"><button class="tb" id="home">Home</button><h1>MAISON WEEKLY</h1><button class="tb" id="fv">♥ Saved</button></div>
+ <div class="srow"><input id="q" type="search" placeholder="Search anything…" aria-label="Search anything"><button class="tb" id="ctb">🌍 Countries</button></div>
+ <div class="tabs" id="tabs"><button data-s="furniture">FURNITURE</button><button data-s="food">FOOD</button><button data-s="fashion">FASHION</button><button data-s="leather">LEATHER</button><button data-s="beauty">BEAUTY &amp; HAIR</button><button data-s="health">HEALTH &amp; FITNESS</button><button data-s="decor">HOME DECOR</button><button data-s="house">HOUSE</button><button data-s="travel">TRAVEL &amp; LIFESTYLE</button><button data-s="love">LOVE &amp; FAMILY</button><button data-s="celeb">CELEBRITY &amp; GIST</button><button data-s="diy">DIY</button><button data-s="tech">TECHNOLOGY &amp; PHONES</button><button data-s="sports">SPORTS</button></div>
+</header>
+<div id="err">Pictures could not load. Check your internet, then tap here to try again.</div>
+<h2 class="sec" id="st"></h2>
+<main id="main"></main>
+<div id="rd"></div>
+<script>
+const K="-mBIs7hyRk4hGVoLITBmhm6F3_PlU2KXPERGhDInWZ0";
+const SEC={furniture:"Furniture",food:"Food",fashion:"Fashion",beauty:"Beauty & Hair",health:"Health & Fitness",decor:"Home Decor",travel:"Travel & Lifestyle",love:"Love & Family",celeb:"Celebrity & Gist",diy:"DIY",tech:"Technology & Phones",sports:"Sports"};
+/* furniture: title, photo query, why, size tip, cost, where to put, how to clean */
+const F=[
+["Sofa For Small Room","small living room sofa","A small sofa gives you a comfortable place to relax without eating all your floor space. A good one seats two or three people easily.","Measure the room and the door before you buy. In a small room, choose slim arms and raised legs so some floor still shows and the room feels bigger.","The price depends on the size, the frame and the cloth. A foam sofa costs less, but a strong wood frame with good foam costs more and lasts many years.","Place it against the longest wall and leave a clear path to walk. Keep it away from strong sunlight so the colour does not fade.","Vacuum it every week. Clean spills quickly with a soft cloth, mild soap and water, and always read the care label first."],
+["Bedroom Bed And Headboard","beautiful bedroom bed","A good bed is the heart of the bedroom because you spend a third of your life on it. A nice headboard also makes the room look like a hotel.","Check that the bed leaves space to walk around it, and that the door and wardrobe can still open fully. A bed that is too big makes a room feel tight.","A wooden bed with a good mattress costs more than a plain metal bed, but sleeps better and lasts longer. Always count the mattress as part of the price.","Put the head of the bed against a solid wall, not under a window. Leave space on both sides for small tables and lamps.","Wash bed sheets every week and turn the mattress every few months. Wipe the frame with a slightly damp cloth and dry it."],
+["Living Room Set","stylish living room interior","A living room set gives you matching seats, so the room looks neat and complete. It is where family and guests spend most of their time together.","Draw a simple plan of the room first. Make sure people can walk past the seats and that guests can see each other when they sit down.","A full set costs more than one sofa, so compare the price of the set with buying pieces one by one. Ask if cushions and a centre table are included.","Arrange the seats facing each other with a table between them. Do not push every seat against the wall, because that makes talking difficult.","Dust the frame and vacuum the cushions every week. Turn the cushions so they wear evenly and wash covers if they come off."],
+["Dining Table And Chairs","dining table set interior","A dining table brings the family together every day. A good one is strong enough for daily meals and nice enough for guests.","Allow about 60 centimetres of table for every person. Leave about one metre behind each chair so people can stand up and move.","Glass tops look fine but a solid wood table lasts longer. Four chairs cost less than six or eight, so only buy the number you will really use.","Put it in or near the kitchen, close to a window if you can. Good light makes the food look better and the room feel warm.","Wipe the table after every meal with a soft damp cloth and dry it at once. Use mats under hot plates so the surface is not burnt."],
+["Comfortable Armchair","armchair reading corner","One armchair and a small lamp make a perfect reading corner. It is also a good seat for a grandparent who finds a low sofa hard to stand up from.","Choose a seat that is not too low, with good back support and arms to push up from. Sit on it for a few minutes in the shop.","Price depends on the frame and the cloth. Leather costs more than cloth but is easy to wipe, while soft fabric is comfortable and often cheaper.","Place it near a window or a lamp, in a quiet corner of the living room or bedroom. Keep it away from the door where people pass.","Brush or vacuum the cloth weekly. Wipe leather with a soft damp cloth and a little leather cream every few months."],
+["TV Stand","modern tv stand living room","A TV stand holds your television at the right height and gives you a place to keep the decoder, books and photos. It keeps wires tidy too.","Measure the width of your television and choose a stand at least ten centimetres wider on each side. The screen should be at eye level when you sit.","Stands with drawers and doors cost more than open ones. Check that the board is strong, because a heavy television needs a firm base.","Put it on the wall opposite your main seats, away from windows so there is no glare. Leave a little space behind for air and cables.","Dust the top with a dry cloth every week. Do not use too much water near the plugs and wires."],
+["Wardrobe","bedroom wardrobe closet","A good wardrobe keeps your clothes clean, neat and easy to find. It saves you time every morning and keeps the bedroom tidy.","Count your clothes first. Sliding doors save space in a small room, while swing doors need room to open in front of them.","A wardrobe with hanging space, shelves and drawers costs more than a plain one, but it holds much more. Check the hinges and the rails.","Place it on a solid wall with enough space for the doors. Keep it away from damp walls to protect your clothes from mould.","Dust inside every month and put small bags of dry chalk or camphor to keep insects away. Leave the doors open for an hour sometimes to let air in."],
+["Bookshelf","bookshelf living room","A bookshelf stores books, photos and small decorations in one place. It also makes a plain wall look rich and interesting.","Check the height of the room and the weight of what you will keep on it. Heavy books need thick, strong shelves that will not bend.","Solid wood shelves cost more than thin board shelves. If you need many books, a few strong shelves are better than many weak ones.","Place it against a solid wall, ideally fixed with a bracket so it can never fall on a child. Keep it away from water and sunlight.","Dust the shelves with a dry cloth every week and take out the books now and then to clean behind them."],
+["Coffee Table","coffee table living room","A coffee table gives you a place for drinks, snacks, remote controls and flowers. It is the small piece that makes a living room feel finished.","Choose a table about two thirds the length of your sofa and about as high as the sofa seat. Leave about 40 centimetres to walk around it.","A glass top or a thin metal frame can cost less, but a solid wood table is stronger. Tables with storage cost a little more and save space.","Place it in the middle of your seats so everyone can reach it. In a small room, a round table with no sharp corners is safest for children.","Wipe it with a soft cloth after use and use coasters under cups. For glass tops, clean with a little vinegar and water."],
+["Office Desk","home office desk","A good desk helps you study or work for long hours without back or neck pain. It keeps your papers and laptop in one neat place.","Choose a desk about 75 centimetres high, with enough space for your legs. It should be big enough for a laptop, a notebook and a lamp.","A desk with drawers costs more than a simple table. Spend your money on a good chair too, because comfort matters more than looks.","Put it near a window for daylight, but not with the screen facing the sun. Keep it in a quiet corner away from the television.","Wipe the top with a damp cloth and keep cables tied together. Clean the drawers every month and throw away old paper."]];
+/* fashion: title, query, how to wear, colours, party, church, wedding, care */
+const H=[
+["Ankara Dress","african ankara dress fashion","An Ankara dress is bold and full of life. Choose a style that fits your shoulders and waist, and keep the accessories simple because the cloth is already the star.","Pair bright prints with calm colours. Black, white, gold or brown shoes and bags go well with most Ankara patterns, so pick one colour from the print for your accessories.","Pick a fitted or flared style that lets you dance. Add gold earrings and a clutch bag, and choose shoes you can wear all night.","Choose a modest cut that covers your shoulders and knees. A softer print and a matching head tie look neat and respectful.","Wear a rich Ankara if the family asked for it. Otherwise choose a colour that is not the same as the bride's, and keep the cut elegant.","Wash Ankara in cold water with mild soap, turn it inside out, and dry it in the shade so the colours stay bright."],
+["Men's Suit","men business suit fashion","A well-fitted suit makes any man look serious and smart. The shoulders should sit flat, the sleeves should show a little shirt cuff, and the trousers should just touch the shoes.","Navy and grey go with almost every shirt. Pair them with a white or light blue shirt, and wear brown shoes with brown belts or black shoes with black belts.","Choose a slim cut in navy or charcoal, and add a pocket square for fun. Leave the tie loose or wear none if it is a relaxed party.","A dark suit with a white shirt and a simple tie is always right. Keep the colours quiet and polish your shoes.","Wear a dark suit unless the invitation asks for a colour. A light grey or blue suit looks fresh for a day wedding, with a neat tie that matches the colours.","Hang the suit on a wide hanger, brush it after use, and dry-clean it only when needed because too much cleaning wears the cloth."],
+["Street Style","street style fashion outfit","Street style is about wearing what makes you feel confident. Mix comfortable pieces such as a jacket, a plain tee and clean trousers, and choose one standout item.","Use two or three colours at most. Neutral colours like black, white, grey and denim blue go together, and one bright item such as a cap or sneakers adds interest.","Wear a stylish jacket over a clean top with good sneakers or boots. Add a nice watch or a chain and make sure everything is neat.","Street style is not best for church. If you must wear it, choose plain trousers, a clean shirt and closed shoes without loud writing.","Leave street style at home for weddings. Choose a smarter outfit, because the family will take many photos.","Wash dark jeans inside out and less often so they keep their colour. Keep sneakers clean with a soft brush and mild soap."],
+["Evening Gown","elegant evening gown fashion","An evening gown is made for special nights. Choose a fabric that falls softly, and make sure you can walk, sit and dance without trouble.","Deep colours such as wine, emerald, navy and black look rich at night. Gold or silver jewellery goes well, but wear only one strong piece so the gown shines.","A gown with a nice neckline and a little shine looks beautiful in party lights. Choose heels or flat shoes that you can actually dance in.","Choose a gown with sleeves or a wrap that covers your shoulders, and a length near the ankle. Pick a calm colour instead of a very bright one.","Avoid white, cream and any colour the bride has chosen. A soft colour with elegant earrings and a small bag is perfect.","Store the gown in a cloth bag and hang it by the shoulder straps. Spot-clean marks quickly and dry-clean when needed."],
+["Kaftan","african kaftan fashion","A kaftan is loose, cool and comfortable, which is perfect in hot weather. It looks smart on both men and women and can be dressed up or down.","Plain colours like white, navy and brown are easy to match. For patterned kaftans, keep the trousers or shoes in one colour from the pattern.","Choose a kaftan with nice embroidery or a shiny fabric. Add good sandals or shoes and a watch, and you are ready for the party.","A clean, plain kaftan in a calm colour is respectful and comfortable for a long service. Choose one that covers your arms and reaches below the knee.","A kaftan with fine embroidery looks very good at weddings, especially in the colour chosen by the family. Add a cap or a scarf if you like.","Hand-wash gently and avoid hard scrubbing on embroidery. Iron it inside out on a low heat."],
+["Jeans And Shirt","jeans and shirt casual fashion","Jeans and a good shirt is the easiest outfit in the world. It works for school, work visits and weekends, and it never goes out of fashion.","Blue jeans go with white, black, grey and light blue shirts. Dark jeans look smarter than faded ones, so choose them when you want to look serious.","Wear dark jeans with a smart shirt or a nice top and good shoes. Add a belt that matches your shoes and a nice watch.","Choose dark jeans with no holes and a neat, plain shirt. Wear closed shoes, and keep the colours calm.","Avoid jeans if the invitation asks for formal wear. If not, wear very dark jeans, a blazer and polished shoes.","Wash jeans inside out in cold water and dry in the shade. Do not wash them too often or the colour will fade."],
+["Sneakers","clean white sneakers fashion","Sneakers add comfort and style to your outfit. Clean white or plain colours look smart, and they go with jeans, dresses and even trousers.","White sneakers match almost everything. Black ones suit dark outfits, and a bright pair can be the one fun colour in your look.","Choose clean, comfortable sneakers that you can wear all night. They look great with a short dress, jeans or a jumpsuit.","Plain white or black sneakers with a neat outfit are fine for casual church groups. For Sunday service, closed leather shoes look more respectful.","Wear dress shoes or heels to a wedding unless the invitation says casual. Keep sneakers for the after party.","Clean them with a soft brush, mild soap and water. Let them dry in the shade and stuff them with paper so they keep their shape."],
+["Blazer And Trousers","women blazer trousers fashion","A blazer and trousers make you look professional right away. Choose a blazer that sits well on the shoulders and trousers that are not too tight.","Black, navy, grey and white are easy to match. A bright blazer such as red or green looks bold when worn with a plain top and dark trousers.","Wear the blazer over a nice top with gold earrings and heels. Take off the blazer if the party room gets hot.","Choose a plain blazer in a calm colour with a modest top. It looks respectful and neat for service.","A soft colour blazer with matching trousers and a nice blouse is good for a daytime wedding. Add pearls or small earrings.","Hang the blazer on a wide hanger and brush it after use. Dry-clean when it needs it and iron the trousers on a medium heat."],
+["Agbada","nigerian agbada fashion","An Agbada is a grand, flowing outfit worn for important occasions. It has three pieces: the long robe, the shirt and the trousers. Wear it with confidence.","Plain white, cream, navy and brown are classic. Match your cap and shoes to the colour of the embroidery, and keep other accessories simple.","Choose a rich fabric with fine embroidery and wear a matching cap. It stands out well in party photos.","A clean, plain Agbada in a calm colour shows respect in church. Remember to remove the cap when the service asks for it.","The Agbada is perfect for a wedding. Choose a colour that matches the family's chosen colour, and make sure the robe is the right length.","Dry-clean the Agbada and keep it in a breathable cloth bag. Fold it with tissue paper to avoid hard creases."],
+["Handbags","stylish handbag fashion","A good handbag finishes any outfit. Choose one that is big enough for your phone, keys and wallet, and strong enough for everyday use.","Brown, black and tan match almost everything. A coloured bag works best when it matches one colour in your shoes or in your dress.","A small clutch or crossbody bag leaves your hands free to dance and take photos. Metal or gold details add shine.","A medium bag in a calm colour is practical because you can fit your Bible, tissue and phone. Avoid bags with loud decoration.","Carry a small, neat clutch that matches your shoes. Put a handkerchief, lipstick and phone charger inside.","Wipe leather bags with a soft damp cloth and store them stuffed with paper in a dust bag. Do not leave them in hot cars."]];
+/* food: title, query, why, ingredients, steps (~ separated), tip, serve */
+const D=[
+["Jollof Rice","jollof rice","Jollof is the party rice of West Africa. Its smoky red colour and rich taste make it the star of weddings, birthdays and Sunday lunch.","long grain parboiled rice, tomatoes, red bell pepper, scotch bonnet, onions, tomato paste, vegetable oil, curry, thyme, bay leaf, stock and salt","Blend the tomatoes, pepper and half an onion until smooth, then boil the mix until the water reduces.~Heat oil in a pot and fry sliced onion with the tomato paste for five minutes until it turns dark red.~Add the boiled pepper mix, curry, thyme, bay leaf, stock and salt, and fry until the oil rises to the top.~Wash the rice well, add it to the pot, and pour in stock until it just covers the rice.~Cover with foil and a tight lid, and cook on low heat for about 30 minutes, stirring only once or twice.~Taste it, add a little water if the rice is still hard, and steam for ten more minutes.","Low heat and a tight lid are the secret to soft grains and the famous smoky bottom.","Serve hot with fried plantain, salad and chicken."],
+["Pizza","homemade pizza","Pizza is loved everywhere because everyone can choose their favourite topping. It is hot, cheesy and easy to share with friends.","flour, yeast, sugar, salt, warm water, olive oil, tomato sauce, mozzarella cheese and toppings like pepper, sausage, chicken or vegetables","Mix flour, yeast, sugar and salt in a bowl, then add warm water and oil to make a soft dough.~Knead the dough for ten minutes, cover it and leave it in a warm place for one hour until it doubles in size.~Heat the oven to its highest setting, about 220 degrees Celsius.~Roll the dough thin on a tray and spread tomato sauce on it, leaving a small edge.~Add plenty of cheese and your toppings.~Bake for 10 to 15 minutes, until the crust is golden and the cheese is bubbling.","A very hot oven gives a crispy crust, so do not open the door too early.","Cut into slices and serve at once with a cold drink."],
+["Burger","juicy burger","A burger is a full meal in your hand. It has juicy meat, soft bread and fresh vegetables, and everyone can build it the way they like.","minced beef, onion, salt, black pepper, burger buns, lettuce, tomato, cheese slices, mayonnaise and ketchup","Mix the minced beef with grated onion, salt and pepper, then shape it into round patties.~Press a small dip in the middle of each patty so it stays flat when it cooks.~Heat a pan or grill until it is very hot.~Cook each patty for about four minutes on each side until there is no pink inside.~Add the cheese for the last minute so it melts.~Toast the buns, add sauce, lettuce and tomato, then place the patty inside and close.","Do not press the patty while it cooks, or all the juice will run out.","Serve with fries and a cold drink."],
+["Suya","suya meat grill","Suya is the famous Nigerian street meat. It is spicy, smoky and best eaten hot in the evening with friends.","thin slices of beef, groundnut (peanut) powder, ground ginger, garlic powder, onion powder, paprika, cayenne pepper, seasoning cube, salt and oil, with sliced onions and tomatoes to serve","Mix the peanut powder, ginger, garlic, onion powder, paprika, cayenne, seasoning and salt to make the suya spice.~Slice the beef very thin, rub it with oil, and roll it in the spice.~Leave it to marinate for at least two hours, or overnight in the fridge.~Thread the meat onto skewers.~Grill over charcoal or in a hot oven for 10 to 15 minutes, turning often.~Sprinkle a little more spice on top and serve.","Cut the meat across the grain in thin slices so it cooks fast and stays soft.","Eat it hot with sliced onions, tomatoes and cabbage."],
+["Fried Rice","fried rice colorful","Fried rice is colourful, tasty and a favourite at parties and weddings. The bright vegetables make it look as good as it tastes.","parboiled rice, carrots, green beans, sweet corn, peas, liver or shrimp, chicken stock, curry, thyme, onion, vegetable oil and salt","Boil the rice with curry and thyme until nearly soft, then drain and rinse it.~Fry the onions in oil, then add chopped liver or shrimp and cook until done.~Add the carrots and green beans and stir fry for three minutes.~Add the sweet corn and peas, then season with stock cube and a little salt.~Mix in the rice and stir gently on medium heat.~Cook for five more minutes, taste, and add salt if needed.","Keep the vegetables a little crunchy for the best colour and taste.","Serve with fried chicken, plantain and coleslaw."],
+["Egusi Soup","egusi soup","Egusi is a thick soup made from ground melon seeds. It is rich and filling, and it is loved with pounded yam, eba or fufu.","ground egusi, palm oil, onions, pepper, locust beans (iru), crayfish, spinach or bitter leaf, assorted meat or fish, stock cubes and salt","Boil the meat with onions, salt and stock until soft, and keep the stock.~Heat palm oil in a pot and fry chopped onions and iru for two minutes.~Mix the egusi with a little water into a thick paste and drop it in lumps into the oil.~Let it fry for ten minutes without stirring, then break it gently.~Add the stock, meat, pepper and crayfish, and simmer for 15 minutes.~Add the washed leaves, cook for five more minutes, and taste for salt.","Do not stir the egusi too early, so you get nice soft lumps.","Serve hot with pounded yam, eba or fufu."],
+["Moi Moi","moi moi bean pudding","Moi moi is a soft steamed bean pudding. It is tasty, healthy and easy to carry to parties.","peeled beans, red bell pepper, scotch bonnet, onions, vegetable oil, crayfish, stock cube, salt, boiled eggs and warm water","Soak the beans for five minutes, rub off the skins, and rinse them clean.~Blend the beans with pepper and onions until smooth, using very little water.~Pour the mix into a bowl and add oil, crayfish, stock cube, salt and a little warm water.~Stir well until the mix is thick but still easy to pour.~Pour into leaves, foil cups or small containers and add a slice of egg.~Steam in a pot for 45 to 60 minutes until firm.","Use only a little water when blending, or the moi moi will not set.","Eat it with pap, bread or jollof rice."],
+["Shawarma","chicken shawarma","Shawarma is a wrap full of juicy meat, crunchy vegetables and creamy sauce. It is a favourite quick meal in many cities.","chicken breast, flatbread wraps, garlic, paprika, cumin, lemon juice, cabbage, cucumber, carrot, ketchup, mayonnaise and a little pepper","Slice the chicken thin and mix it with garlic, paprika, cumin, lemon juice, oil and salt.~Leave it to marinate for at least one hour.~Fry or grill the chicken for about ten minutes until golden and cooked through.~Mix mayonnaise, ketchup and a little garlic to make the sauce.~Spread sauce on a warm wrap and add cabbage, cucumber and carrot.~Add the chicken, roll tightly and toast the wrap for one minute.","Roll it tight and toast the outside so the wrap does not break.","Serve with a cold drink or fries."],
+["Pepper Soup","pepper soup","Pepper soup is a hot, spicy broth that warms the body. People enjoy it on cold evenings, after a long day, and at parties.","goat meat or fish, pepper soup spice, scent leaf, onions, scotch bonnet, ginger, garlic, stock cube and salt","Wash the meat and boil it with onions, salt and stock cube until half soft.~Add the pepper soup spice, ginger and garlic.~Add water as needed and cook for 30 more minutes until the meat is tender.~Add chopped scotch bonnet and simmer for five minutes.~Add the scent leaves at the end so they stay green.~Taste and adjust the salt and pepper before serving.","Add the leaves last for a fresh smell.","Serve hot in a bowl, with boiled yam or on its own."],
+["Puff Puff","puff puff fried dough","Puff puff is a soft, sweet fried dough ball. It is a favourite snack at parties, markets and school gates.","flour, sugar, yeast, salt, a pinch of nutmeg, warm water and vegetable oil for frying","Mix flour, sugar, yeast, salt and nutmeg in a big bowl.~Add warm water slowly and stir into a thick, smooth batter.~Cover and leave in a warm place for one hour until it rises and bubbles.~Heat oil on medium heat and test it with a drop of batter.~Scoop small balls of batter into the oil with your hand or a spoon.~Fry for about five minutes, turning, until golden brown, then drain on paper.","Keep the oil at medium heat so the inside cooks as the outside browns.","Serve warm, as a snack or with tea."]];
+SEC.house="House";SEC.leather="Fashion · Leather";
+const DATA={furniture:F,food:D,fashion:H,...{"beauty": [["Natural Hair Care", "natural hair care"], ["Braids And Hairstyles", "braided hairstyles"], ["Skincare Routine", "skincare routine"], ["Makeup Looks", "makeup artist"], ["Nails And Manicure", "nail art manicure"], ["Wigs And Weaves", "wig hairstyle"], ["Barbershop Cuts", "barber haircut"], ["Perfume And Fragrance", "perfume bottles"], ["Bridal Beauty", "bridal makeup"], ["Beards And Grooming", "beard grooming"]], "health": [["Home Workouts", "home workout"], ["Running", "running jogging"], ["Gym And Weights", "gym weight training"], ["Yoga", "yoga"], ["Healthy Eating", "healthy food"], ["Good Sleep", "sleep rest"], ["Weight Loss", "weight loss fitness"], ["Stretching", "stretching exercise"], ["Walking", "walking exercise"], ["Mental Wellness", "meditation wellness"]], "decor": [["Living Room Decor", "living room decor"], ["Bedroom Decor", "bedroom decor"], ["Kitchen Design", "kitchen design"], ["Curtains And Rugs", "curtains rug interior"], ["Wall Art", "wall art interior"], ["Lighting Ideas", "interior lighting"], ["Small Space Ideas", "small apartment interior"], ["Garden And Balcony", "balcony garden"], ["Bathroom Design", "bathroom design"], ["Colour Schemes", "interior paint colors"]], "travel": [["Beaches And Islands", "tropical beach"], ["City Breaks", "city travel"], ["Safari And Wildlife", "safari wildlife"], ["Mountains And Hiking", "mountain hiking"], ["Hotels And Resorts", "luxury resort hotel"], ["Road Trips", "road trip"], ["Festivals", "festival celebration"], ["Street Markets", "street market"], ["Cruise And Boats", "cruise ship"], ["Packing And Planning", "travel suitcase packing"]], "love": [["Dating", "couple dating"], ["Wedding Planning", "wedding"], ["Marriage", "married couple"], ["Parenting", "parents children"], ["Babies And Toddlers", "baby"], ["Family Time", "family together"], ["Friendship", "friends together"], ["Grandparents", "grandparents family"], ["Anniversaries", "anniversary couple"], ["Kids And School", "children school"]], "celeb": [["Red Carpet Style", "red carpet event"], ["Film And Movies", "cinema film"], ["Nollywood", "film production cinema"], ["Music And Concerts", "concert stage"], ["Awards Night", "award ceremony"], ["Fashion Week", "fashion runway"], ["TV Shows", "television studio"], ["Hollywood", "hollywood sign"], ["Bollywood", "indian cinema dance"], ["Afrobeats", "african music dancers"]], "diy": [["Woodworking", "woodworking workshop"], ["Painting Walls", "painting wall"], ["Sewing", "sewing machine"], ["Home Repairs", "home repair tools"], ["Gardening", "gardening plants"], ["Upcycling", "upcycled furniture"], ["Candle Making", "candle making"], ["Knitting And Crochet", "knitting crochet"], ["Electrical Basics", "electrician tools"], ["Plumbing Basics", "plumbing pipe"]], "tech": [["Smartphones", "smartphone"], ["Laptops", "laptop"], ["Headphones", "headphones"], ["Smartwatches", "smartwatch"], ["Cameras", "camera"], ["Gaming", "video game console"], ["Apps And Social Media", "phone apps"], ["Electric Cars", "electric car"], ["Smart Home", "smart home"], ["Internet And Wi-Fi", "wifi router"]], "sports": [["Football", "football soccer"], ["Basketball", "basketball"], ["Athletics", "track and field"], ["Boxing", "boxing"], ["Tennis", "tennis"], ["Cricket", "cricket"], ["Swimming", "swimming"], ["Table Tennis", "table tennis"], ["Cycling", "cycling"], ["Olympic Games", "olympic games"]]}};
+function pagesOf(s,a){
+ if(!({furniture:1,fashion:1,food:1,leather:1})[s])return[];
+ if(s==="leather")return pagesOf(a.length===7?"furniture":"fashion",a);
+ if(s==="furniture")return[
+ {h:"Best "+a[0],p:[a[2],"The best furniture is the one that fits your room, your family and your money, not just the one that looks good in the shop.",a[3]]},
+ {h:"How Much Does It Cost?",p:[a[4],"Decide your budget before you go shopping, and keep a little extra for delivery.","Cheap furniture can cost more in the end if it breaks. Check the joints, the legs and the foam or cloth before you pay."]},
+ {h:"Where To Put It In Your House",p:[a[5],"Mark the spot with paper or tape first and walk around it to see if there is enough space.","Keep furniture away from damp walls, open windows that let in rain, and strong afternoon sun."]},
+ {h:"How To Clean And Care For It",p:[a[6],"Always lift furniture when you move it. Dragging damages the legs and your floor.","A little care every week keeps it looking new for many years."]},
+ {h:"Tips Before You Buy",p:["Sit on it, open the drawers and doors, and shake it a little. Good furniture feels solid.","Ask about delivery, repairs and warranty, and get the price in writing.","Take a photo of your room and your measurements with you when you go to the shop."]}];
+ if(s==="fashion")return[
+ {h:"How To Wear "+a[0],p:[a[2],"Fit comes first. A simple outfit that fits well looks better than an expensive one that hangs loose.",a[7]]},
+ {h:"Colours That Match",p:[a[3],"Pick one main colour, one partner colour and one small accent such as shoes, a bag or a watch.","If you are not sure, black, white, navy and brown go with almost everything."]},
+ {h:"For Parties",p:[a[4],"Choose comfort too. If you cannot sit, walk or dance in it, you will not enjoy the party.","Read the dress code on the invitation, and arrive neat: pressed clothes, clean shoes and a nice smell."]},
+ {h:"For Church",p:[a[5],"Modest and neat is always right. Cover your shoulders and knees for most services and choose calm colours.","If you are not sure, ask a friend from that church."]},
+ {h:"For Weddings",p:[a[6],"Never wear all white unless you are the bride, and ask the family if they chose a colour or aso ebi.","Carry a small bag with a handkerchief, a phone charger and comfortable spare shoes."]}];
+ const st=a[4].split("~");
+ return[
+ {h:"Why People Love "+a[0],p:[a[2],"Good food brings family and friends together, and a meal you cook yourself tastes even better.","On the next pages you will find every ingredient and each step."]},
+ {h:"What You Need",p:["For "+a[0]+" you will need: "+a[3]+".","Wash your hands and your vegetables, and measure everything before you start.","Buy fresh ingredients from a market you trust. Fresh food always tastes better."]},
+ {h:"How To Cook It: Part 1",p:["Get everything ready first, then cook slowly and taste as you go.","Step 1: "+st[0],"Step 2: "+st[1],"Step 3: "+st[2]]},
+ {h:"How To Cook It: Part 2",p:["Step 4: "+st[3],"Step 5: "+st[4],"Step 6: "+st[5]]},
+ {h:"Tips And How To Serve",p:[a[5],a[6],"Keep leftovers in a closed container in the fridge and eat them within two days. Heat them until very hot before eating."]}];
+}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let favs=[];try{favs=JSON.parse(localStorage.getItem("mwf2")||"[]")}catch(e){}
+const memo={};
+function pics(q){
+ if(memo[q])return memo[q];
+ return memo[q]=(async()=>{
+  const k="mq:"+q;
+  try{const c=JSON.parse(localStorage.getItem(k));if(c&&Date.now()-c.t<2592e5)return c.r}catch(e){}
+  const r=await fetch("https://api.unsplash.com/search/photos?query="+encodeURIComponent(q)+"&per_page=10&client_id="+K);
+  if(!r.ok)throw new Error("x");
+  const l=(await r.json()).results.map(p=>[p.urls.regular,p.user.name,p.links.html+"?utm_source=maison_weekly&utm_medium=referral"]);
+  try{localStorage.setItem(k,JSON.stringify({t:Date.now(),r:l}))}catch(e){}
+  return l})().catch(e=>{delete memo[q];throw e});
+}
+let view="sec",sec="furniture",failed=false;
+const CT="Afghanistan|Albania|Algeria|Andorra|Angola|Antigua and Barbuda|Argentina|Armenia|Australia|Austria|Azerbaijan|Bahamas|Bahrain|Bangladesh|Barbados|Belarus|Belgium|Belize|Benin|Bhutan|Bolivia|Bosnia and Herzegovina|Botswana|Brazil|Brunei|Bulgaria|Burkina Faso|Burundi|Cabo Verde|Cambodia|Cameroon|Canada|Central African Republic|Chad|Chile|China|Colombia|Comoros|Congo|Costa Rica|Côte d'Ivoire|Croatia|Cuba|Cyprus|Czech Republic|Democratic Republic of the Congo|Denmark|Djibouti|Dominica|Dominican Republic|Ecuador|Egypt|El Salvador|Equatorial Guinea|Eritrea|Estonia|Eswatini|Ethiopia|Fiji|Finland|France|Gabon|Gambia|Georgia|Germany|Ghana|Greece|Grenada|Guatemala|Guinea|Guinea-Bissau|Guyana|Haiti|Honduras|Hungary|Iceland|India|Indonesia|Iran|Iraq|Ireland|Israel|Italy|Jamaica|Japan|Jordan|Kazakhstan|Kenya|Kiribati|Kosovo|Kuwait|Kyrgyzstan|Laos|Latvia|Lebanon|Lesotho|Liberia|Libya|Liechtenstein|Lithuania|Luxembourg|Madagascar|Malawi|Malaysia|Maldives|Mali|Malta|Marshall Islands|Mauritania|Mauritius|Mexico|Micronesia|Moldova|Monaco|Mongolia|Montenegro|Morocco|Mozambique|Myanmar|Namibia|Nauru|Nepal|Netherlands|New Zealand|Nicaragua|Niger|Nigeria|North Korea|North Macedonia|Norway|Oman|Pakistan|Palau|Palestine|Panama|Papua New Guinea|Paraguay|Peru|Philippines|Poland|Portugal|Qatar|Romania|Russia|Rwanda|Saint Kitts and Nevis|Saint Lucia|Saint Vincent and the Grenadines|Samoa|San Marino|Sao Tome and Principe|Saudi Arabia|Senegal|Serbia|Seychelles|Sierra Leone|Singapore|Slovakia|Slovenia|Solomon Islands|Somalia|South Africa|South Korea|South Sudan|Spain|Sri Lanka|Sudan|Suriname|Sweden|Switzerland|Syria|Taiwan|Tajikistan|Tanzania|Thailand|Timor-Leste|Togo|Tonga|Trinidad and Tobago|Tunisia|Turkey|Turkmenistan|Tuvalu|Uganda|Ukraine|United Arab Emirates|United Kingdom|United States|Uruguay|Uzbekistan|Vanuatu|Vatican City|Venezuela|Vietnam|Yemen|Zambia|Zimbabwe".split("|");
+const WT={furniture:"furniture",fashion:"fashion clothing",food:"cuisine"};
+let country="";
+const dk=(s,c,t)=>"d:"+encodeURIComponent(JSON.stringify([s,c,t]));
+function info(k){
+ if(k.startsWith("d:")){const[s,c,t]=JSON.parse(decodeURIComponent(k.slice(2)));const ab=s==="about",w=t||(ab?"travel":WT[s]);
+  return{title:t?t:ab?c+": Culture And Places":SEC[s]+" in "+c,sub:t?"Search":ab?"Country":SEC[s],q:(w+" "+c).trim(),dyn:1,s,c,t}}
+ const[s,i]=k.split(":"),a=DATA[s][+i];return{title:a[0],sub:SEC[s],q:a[1],s,a}}
+function coverHTML(k){
+ const f=info(k),on=favs.includes(k);
+ return `<div class="cv" role="button" tabindex="0" data-k="${esc(k)}" aria-label="Open ${esc(f.title)}"><img alt="" hidden><div class="ct"><small>${esc(f.sub)}</small><b>${esc(f.title)}</b><span>${f.c?"Only about "+esc(f.c):"300+ pages"} · Tap to read</span></div><button class="ht ${on?"on":""}" data-h="${esc(k)}" aria-label="Favourite">${on?"♥":"♡"}</button></div>`;
+}
+function paint(keys,msg){
+ $("#main").className="";$("#main").innerHTML=keys.length?keys.map(coverHTML).join(""):`<p class="msg">${msg}</p>`;
+ $("#err").style.display="none";failed=false;
+ document.querySelectorAll("#main .cv").forEach(el=>{
+  pics(info(el.dataset.k).q).then(r=>{if(r[0]){const im=el.querySelector("img");im.src=r[0][0];im.hidden=false;el.style.animation="none"}}).catch(()=>{$("#err").style.display="block";failed=true});
+ });
+}
+function setTab(){document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",(view==="sec"&&b.dataset.s===sec)||((view==="cty"||view==="country")&&b.dataset.s==="countries")));$("#ctb").classList.toggle("on",view==="cty"||view==="country");$("#q").placeholder=view==="cty"?"Search a country…":"Search anything…";const on=document.querySelector("#tabs .on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})}
+function showSec(s){view="sec";sec=s;$("#q").value="";$("#st").textContent=SEC[s]+" Magazines"+(country?" · "+country:"");setTab();const k=DATA[s].map((_,i)=>s+":"+i);if(country)k.unshift(dk(s,country,""));paint(k)}
+function showFav(){view="fav";$("#q").value="";$("#st").textContent="My Favourites";setTab();paint(favs.slice(),"You have no favourites yet. Tap the heart on any magazine to save it.")}
+function showCountries(t){
+ view="cty";if(t===undefined)$("#q").value="";const l=(t||"").trim().toLowerCase();
+ $("#st").textContent="Countries";setTab();$("#err").style.display="none";$("#main").className="cg";
+ const r=CT.filter(c=>c.toLowerCase().includes(l));
+ $("#main").innerHTML=r.length?r.map(c=>`<div class="ctile" role="button" tabindex="0" data-c="${esc(c)}">${esc(c)}</div>`).join(""):'<p class="msg">No country found.</p>'}
+function showCountry(c){
+ view="country";$("#q").value="";
+ $("#st").innerHTML='<button class="tb" data-allc style="min-height:40px;font-size:.85rem">← All countries</button><br>'+esc(c);setTab();
+ paint(["furniture","fashion","food","about"].map(s=>dk(s,c,"")));scrollTo(0,0)}
+function doSearch(t){
+ const raw=t.trim(),l=raw.toLowerCase();if(!raw)return showSec(sec);
+ view="search";setTab();$("#st").textContent="Results for "+raw+(country?" · "+country:"");
+ const r=[dk(null,country,raw)];
+ Object.keys(DATA).forEach(s=>DATA[s].forEach((a,i)=>{if((a[0]+" "+SEC[s]).toLowerCase().includes(l)||a[1].includes(l))r.push(s+":"+i)}));
+ paint(r);
+}
+let cur=null,pg=0;
+const HOUSE=[["Modern Bungalow","modern bungalow house"],["Duplex House","duplex house"],["Mansions","luxury mansion house"],["Apartments","apartment building"],["Building Plans","house blueprint plan"],["Roofing","house roof"],["Tiles And Flooring","floor tiles"],["Fence And Gate","house gate fence"],["House With Pool","house swimming pool"],["Small Affordable Homes","small house"]];
+const LEATHER=[["Leather Jacket For Men", "men leather jacket fashion", "A leather jacket gives a man instant style. Choose a classic fit that sits at the hip and does not pull across the shoulders, and wear it over a plain tee or shirt.", "Black and brown go with almost everything. Wear it with blue jeans and white sneakers, or with dark trousers and boots, and keep the other clothes simple.", "Wear it with a clean shirt and dark jeans for an evening out. It looks cool, but take it off if the room gets hot.", "A plain black or brown jacket over a smart shirt is fine on a cold day. Take it off when you sit down for the service.", "Wear a leather jacket only to a casual outdoor wedding. For a normal wedding, a suit or kaftan is the better choice.", "Wipe it with a soft damp cloth and never soak it. Hang it on a wide hanger and use a leather conditioner once or twice a year."], ["Leather Jacket For Women", "women leather jacket fashion", "A leather jacket makes any outfit look strong and stylish. Choose a fitted cut that closes comfortably and a length that suits your dress or trousers.", "Black goes with everything, and red, brown or white leather make bold choices. Try it over a floral dress, a white top with jeans, or an all-black outfit.", "Put it over a dress or a nice top with boots or heels. It is a great choice for evening parties and outings.", "Use it only as a cover-up over a modest dress or blouse in cold weather. A soft colour looks gentler for a service.", "Skip it at formal weddings. At a casual or evening reception, it can look good over a dress with a small bag.", "Wipe it with a soft damp cloth, keep it away from rain and dry it in the shade if it gets wet. Condition it once or twice a year."], ["Leather Handbag", "leather handbag fashion", "A leather handbag is one of the best things a person can buy. Good leather gets softer and better looking with use, and lasts for many years.", "Brown, black and tan match almost every outfit. A bright coloured bag looks best with a plain outfit of one colour.", "A small leather clutch or crossbody bag leaves your hands free to dance and take photos. Metal details add a little shine.", "A medium neat bag in a calm colour holds your Bible, tissue and phone. Avoid bags with loud decoration.", "Carry a small leather clutch that matches your shoes. Put in a handkerchief, lipstick and a phone charger.", "Keep it away from water and heat. Wipe with a soft dry cloth, store it in a cool dry place, and use a leather conditioner a few times a year."], ["Leather Shoes", "leather shoes fashion", "Good leather shoes make any outfit look serious and smart. They are comfortable, they last long, and they can be repaired when they wear out.", "Match your shoes to your belt. Black shoes go with dark suits and trousers, and brown shoes go with blue, grey and cream.", "Polished leather shoes with a nice outfit never fail. Choose a pair you can stand and dance in for hours.", "Clean, polished closed shoes show respect. Choose black or dark brown.", "Polished shoes are a must at weddings. Wear a pair that is already broken in so your feet do not hurt.", "Brush off dust, polish them often, and use shoe trees or paper to keep their shape. Let wet shoes dry slowly, away from heat."], ["Leather Belt", "leather belt fashion", "A leather belt holds your trousers up and completes your outfit. A plain, well-made belt can last for many years.", "Match the colour of your belt to your shoes. Black belt with black shoes, brown belt with brown shoes.", "A plain belt with a simple buckle looks smart with jeans or trousers. Add a bigger buckle only if you want to stand out.", "Choose a plain belt with a small buckle in black or brown, and make sure it is the right length.", "Wear a slim belt with a suit or trousers, matched to your shoes. A thin belt looks more elegant than a wide one.", "Do not leave it wet or in the sun. Wipe it with a soft cloth, hang it flat or rolled, and condition it once or twice a year."], ["Leather Skirt", "leather skirt fashion", "A leather skirt looks bold and fashionable. Choose a length you are comfortable in, and a cut that lets you sit, walk and dance easily.", "Black leather goes with any colour of top. Try it with a white shirt, a cream sweater or a bright blouse, and wear plain shoes.", "Wear it with a nice top and heels or boots. It is a strong choice for evening parties and clubs.", "Choose a long or knee-length skirt in black or brown with a modest top that covers your shoulders.", "Leather skirts are not the first choice for formal weddings. At a casual reception, pair one with a soft top and a small bag.", "Wipe it with a damp cloth and hang it from its waistband. Do not iron it directly, and keep it away from heat and water."], ["Leather Trousers", "leather trousers fashion", "Leather trousers are bold and warm. Choose a pair that fits well at the waist and thigh, and is not so tight that you cannot sit.", "Black leather goes with nearly every colour. Wear plain tops and a simple jacket, and let the trousers be the main piece.", "Wear them with a nice top or shirt and boots. They work best for evening parties and special outings.", "Leather trousers are not the best choice for church. If you must wear them, choose a long top and calm colours.", "Avoid leather trousers at a formal wedding. Choose a suit or a dress instead.", "Wipe with a damp cloth, hang them by the waist, and never put them in a washing machine. Keep them away from heat."], ["Leather Wallet", "leather wallet fashion", "A leather wallet keeps your cards and money safe and neat. A good one lasts for many years and looks better with age.", "Black and brown are the safe colours. Match your wallet to your belt or shoes, and keep it slim so it does not make your pocket bulge.", "Carry a slim wallet in a front pocket or bag so you do not lose it in a crowd. Do not keep too many cards inside.", "Keep it simple. A plain dark wallet is quiet and neat, and fits easily in your pocket or bag.", "Keep your wallet in an inside pocket so your suit stays smooth. Carry only what you need for the day.", "Take out old receipts, wipe it with a dry cloth, and keep it away from water. Condition it once or twice a year."], ["Leather Chair And Sofa", "leather sofa living room", "A leather sofa or chair looks rich and lasts a long time. It is easy to wipe clean, and it gets softer and more beautiful with age.", "Measure your room and the door first. Leather furniture is heavy and big, so make sure it fits and still leaves room to walk.", "Real leather costs more than fake leather, and the price depends on the type and the frame. Ask the seller what kind of leather it is, and compare three shops.", "Keep it away from direct sun, windows and heaters because heat dries leather and the colour can fade. Place it on a wall with good space around it.", "Dust it weekly with a soft cloth. Wipe spills quickly with a damp cloth, and use a leather conditioner twice a year."], ["Leather Hat", "leather hat fashion", "A leather hat is a small item that adds big style. Choose one that sits comfortably and does not press on your forehead.", "Black and brown leather hats go with most outfits. Match the colour to your belt, shoes or jacket.", "Wear it with a plain outfit so the hat is the star. Take it off indoors when it is polite to do so.", "Remove your hat during the service and keep it in your hand or bag.", "A leather hat is not usually worn with formal wedding clothes. Keep it for casual or outdoor events.", "Keep it away from rain, wipe it with a soft cloth and store it on a shelf, not squashed in a bag."]];
+const GEN={furniture:["furniture","chair","table","sofa","bed","cabinet","interior design","antique furniture","wood furniture","upholstery","lamp","desk","wardrobe","bookcase","designer furniture","Scandinavian design","woodworking"],
+fashion:["fashion","clothing","dress","suit","footwear","handbag","fashion designer","textile","fashion week","jewellery","traditional clothing","hat","jacket","jeans","tailoring","haute couture","fashion brand"],
+food:["cuisine","recipe","dish","rice dish","soup","bread","meat dish","dessert","street food","spice","vegetable","sauce","cooking","beverage","pastry","seafood","fast food"]};
+Object.assign(GEN,{"beauty": ["hairstyle", "hair care", "skin care", "cosmetics", "makeup", "perfume", "nail polish", "hairdressing", "barbershop", "beauty salon", "shampoo", "hair extension"], "health": ["physical exercise", "fitness", "running", "yoga", "nutrition", "weight training", "stretching", "aerobics", "sports medicine", "healthy diet", "sleep", "cardiovascular fitness"], "decor": ["interior design", "home decoration", "living room", "bedroom", "kitchen design", "wallpaper", "curtain", "lighting", "carpet", "wall decoration", "furniture arrangement", "paint color"], "travel": ["tourism", "travel", "beach", "resort", "national park", "hotel", "cruise ship", "airline", "world heritage site", "island", "festival", "street food"], "love": ["marriage", "wedding", "family", "parenting", "dating", "friendship", "childhood", "grandparent", "romance", "love", "relationship", "child development"], "celeb": ["film industry", "red carpet", "music festival", "awards ceremony", "television", "Hollywood", "Bollywood", "Nollywood", "pop music", "fashion week", "film festival", "entertainment"], "diy": ["do it yourself", "woodworking", "home improvement", "sewing", "gardening", "handicraft", "knitting", "painting", "tool", "carpentry", "crafts", "upcycling"], "tech": ["smartphone", "laptop", "consumer electronics", "wearable technology", "mobile app", "video game console", "digital camera", "headphones", "tablet computer", "wireless network", "artificial intelligence", "internet"], "sports": ["association football", "basketball", "athletics", "boxing", "tennis", "cricket", "swimming", "olympic games", "cycling", "sport", "rugby", "volleyball"]});
+GEN.house=["house","bungalow","duplex","apartment","architecture","building","roof","construction","real estate","mansion","housing","home"];
+GEN.leather=["leather","leather jacket","leather goods","tanning","leather shoe","handbag","leather care","leather fashion","leatherworking","biker jacket","leather upholstery","belt clothing"];
+DATA.house=HOUSE;DATA.leather=LEATHER;
+const SKIP=/disambiguation|referred to by the same term/i,LM={};
+async function wlist(q,o){
+ try{const j=await(await fetch("https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch="+encodeURIComponent(q)+"&gsrlimit=50&gsroffset="+o+"&prop=pageimages|description&piprop=thumbnail&pithumbsize=900&pilimit=50&format=json&origin=*")).json();
+ const l=Object.values((j.query||{}).pages||{}).sort((a,b)=>a.index-b.index);
+ return{l:l.filter(p=>!SKIP.test(p.description||"")&&!/^(List|Lists|Index) of/.test(p.title)).map(p=>({h:p.title,w:1,thumb:p.thumbnail?p.thumbnail.source:"",desc:p.description||""})),more:l.length>=50}}catch(e){return{l:[],more:false}}}
+const CG={furniture:["furniture","chair","table","interior design","house","traditional crafts","woodwork","carpet","pottery","design","home"],
+fashion:["fashion","clothing","traditional dress","textile","designer","jewellery","costume","shoes","fashion week","hat","culture"],
+food:["cuisine","food","dish","recipe","bread","soup","drink","restaurant","street food","fruit","spice","meat"],
+about:["culture","history","geography","cities","tourism","people","art","music","festival","architecture","museum","nature","national park","economy","language","religion","sport","film","literature","cuisine"]};
+const AL={"France":"fren","Netherlands":"dutch","Switzerland":"swiss","Denmark":"danis","Finland":"finn","Poland":"polis","Greece":"greek","Turkey":"turk","Ireland":"irish","Sweden":"swedi","Norway":"norwe","Spain":"spani","Philippines":"filip","United Kingdom":"british|engl|scott|welsh","United States":"americ|u\\.s","Czech Republic":"czech"};
+const crx=c=>new RegExp((c.includes(" ")?c.toLowerCase():c.slice(0,5).toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+(AL[c]?"|"+AL[c]:""),"i");
+function queriesOf(f){
+ if(f.c&&!f.t)return[f.s==="about"?f.c:f.q,...CG[f.s].map(g=>f.c+" "+g)];
+ const G=f.s?GEN[f.s]:[];
+ if(f.dyn&&!f.s)return[f.q,...["history","types","design","culture","famous","popular","modern","world"].map(x=>(f.t+" "+x).trim())];
+ if(f.dyn)return[f.q,...G];
+ return[f.q,f.title,...G]}
+async function collect(f,cb){
+ const qs=queriesOf(f),seen=new Set(),out=[],re=f.c?crx(f.c):null;let open=qs.map((_,i)=>i);
+ for(let r=0;r<4&&open.length&&out.length<330;r++){
+  const res=await Promise.all(open.map(i=>wlist(qs[i],r*50))),nx=[];
+  res.forEach((x,j)=>{x.l.forEach(p=>{if((!re||re.test(p.h+" "+p.desc))&&!seen.has(p.h)&&out.length<420){seen.add(p.h);out.push(p)}});if(x.more)nx.push(open[j])});
+  open=nx;cb(out)}
+ return out}
+function paras(x){x=x||"";let ps=x.split(/\n+/).filter(t=>t.trim());
+ if(ps.length<2){const sn=x.match(/[^.!?]+[.!?]+/g)||(x?[x]:[]);ps=[];for(let i=0;i<sn.length&&ps.length<4;i+=2)ps.push(sn.slice(i,i+2).join(" ").trim())}
+ return ps.slice(0,4)}
+const wl=t=>"https://en.wikipedia.org/wiki/"+encodeURIComponent(t.replace(/ /g,"_"));
+function body(p){const ps=p.w?cur.txt[p.h]:p.p;
+ if(!ps)return'<p class="t">Loading story…</p>';
+ if(!ps.length)return'<p class="t">There is no story text for this page. Turn to the next page.</p>';
+ return ps.map(t=>`<p class="t">${esc(t)}</p>`).join("")+(cur.s==="health"?'<div class="cr">General information only. Please ask a doctor for medical advice.</div>':"")+(p.w?`<div class="cr">Story from <a href="${esc(wl(p.h))}" target="_blank" rel="noopener">Wikipedia</a></div>`:"")}
+async function ensure(){
+ if(!cur)return;const k=cur.k,need=cur.pages.slice(pg,pg+20).filter(p=>p.w&&!(p.h in cur.txt)&&!cur.busy[p.h]);
+ if(!need.length)return;need.forEach(p=>cur.busy[p.h]=1);
+ try{const j=await(await fetch("https://en.wikipedia.org/w/api.php?action=query&prop=extracts&exintro=1&explaintext=1&exlimit=20&titles="+encodeURIComponent(need.map(p=>p.h).join("|"))+"&format=json&origin=*")).json();
+  if(!cur||cur.k!==k)return;
+  Object.values((j.query||{}).pages||{}).forEach(p=>{cur.txt[p.title]=paras(p.extract)});
+  need.forEach(p=>{if(!(p.h in cur.txt))cur.txt[p.h]=[];delete cur.busy[p.h]})}
+ catch(e){need.forEach(p=>delete cur.busy[p.h]);return}
+ const t=$("#tx");if(t&&cur&&cur.k===k&&cur.pages[pg])t.innerHTML=body(cur.pages[pg])}
+function upd(){if(!cur)return;const t=$("#pt");if(t)t.textContent=cur.pages.length+(cur.more?"+":"");const n=$("#pn");if(n)n.max=cur.pages.length;const b=document.querySelector("[data-nx]");if(b)b.disabled=pg>=cur.pages.length-1}
+async function openMag(k){
+ const f=info(k);cur={k,s:f.s,lbl:f.sub+": "+f.title,pages:[],ph:[],txt:{},busy:{},more:true};pg=0;
+ $("#rd").classList.add("on");document.body.style.overflow="hidden";
+ $("#rd").innerHTML='<div class="rb"><button class="tb" data-x>← Back</button></div><p class="msg" style="padding:24px 16px">Opening… collecting hundreds of pages.</p>';
+ const base=f.dyn?[]:pagesOf(f.s,f.a),phP=pics(f.q).catch(()=>[]);let first=false;
+ const fin=async()=>{const ph=await phP;if(!cur||cur.k!==k)return;cur.ph=ph;if(!cur.pages.length)cur.pages=[{h:"No pages found",p:["Check your internet and try another search."]}];draw("")};
+ if(LM[k]){cur.pages=[...base,...LM[k]];cur.more=false;return fin()}
+ await new Promise(res=>{
+  collect(f,out=>{if(!cur||cur.k!==k)return;cur.pages=[...base,...out];if(!first){first=true;fin().then(res)}else upd()})
+  .then(out=>{LM[k]=out;if(cur&&cur.k===k){cur.more=false;upd()}res()})})}
+function draw(dir){
+ const p=cur.pages[pg],n=cur.pages.length,on=favs.includes(cur.k),wk=p.w&&p.thumb;let im="",cr="";
+ if(wk){im=p.thumb;cr=`Image from <a href="${esc(wl(p.h))}" target="_blank" rel="noopener">Wikipedia</a>`}
+ else if(cur.ph.length){const u=cur.ph[(pg+1)%cur.ph.length];im=u[0];cr=`Photo by <a href="${esc(u[2])}" target="_blank" rel="noopener">${esc(u[1])}</a> on Unsplash`}
+ $("#rd").innerHTML=`<div class="rb"><button class="tb" data-x>← Back</button><button class="tb" data-h="${esc(cur.k)}">${on?"♥ Saved":"♡ Save"}</button></div>
+ <div class="sheet ${dir}"><div class="mn">${esc(cur.lbl)}</div><div class="ph ${wk?"wk":""}">${im?`<img alt="${esc(p.h)}" src="${esc(im)}">`:""}</div>${cr?`<div class="cr">${cr}</div>`:""}<h3>${esc(p.h)}</h3>${p.desc?`<div class="cr d">${esc(p.desc)}</div>`:""}<div id="tx">${body(p)}</div></div>
+ <div class="ctl"><button data-pv ${pg?"":"disabled"}>◀ Prev</button><label class="pn"><input id="pn" type="number" inputmode="numeric" min="1" max="${n}" value="${pg+1}" aria-label="Page number"> / <span id="pt">${n}${cur.more?"+":""}</span></label><button data-nx ${pg<n-1?"":"disabled"}>Next ▶</button></div>`;
+ $("#rd").scrollTop=0;ensure()}
+document.addEventListener("change",e=>{if(e.target.id==="pn"&&cur){const v=Math.max(1,Math.min(cur.pages.length,parseInt(e.target.value)||1))-1,d=v>pg?"n":"p";pg=v;draw(d)}});
+function go(d){const n=pg+d;if(n<0||n>=cur.pages.length)return;pg=n;draw(d>0?"n":"p")}
+function closeMag(){$("#rd").classList.remove("on");document.body.style.overflow="";cur=null;if(view==="fav")showFav()}
+function toggleFav(k){
+ const i=favs.indexOf(k);i>=0?favs.splice(i,1):favs.push(k);
+ try{localStorage.setItem("mwf2",JSON.stringify(favs))}catch(e){}
+ const on=i<0;
+ document.querySelectorAll('.ht[data-h="'+k+'"]').forEach(b=>{b.classList.toggle("on",on);b.textContent=on?"♥":"♡"});
+ const rb=document.querySelector('.rb [data-h="'+k+'"]');if(rb)rb.textContent=on?"♥ Saved":"♡ Save";
+}
+document.addEventListener("click",e=>{
+ const t=e.target;
+ if(t.closest("[data-h]"))return toggleFav(t.closest("[data-h]").dataset.h);
+ if(t.closest("[data-x]"))return closeMag();
+ if(t.closest("[data-pv]"))return go(-1);
+ if(t.closest("[data-nx]"))return go(1);
+ if(t.closest("[data-allc]"))return showCountries();
+ const ct=t.closest("[data-c]");if(ct)return showCountry(ct.dataset.c);
+ const c=t.closest(".cv");if(c)return openMag(c.dataset.k);
+ const b=t.closest("#tabs button");if(b)return b.dataset.s==="countries"?showCountries():showSec(b.dataset.s);
+});
+$("#ctb").onclick=()=>{if(cur)closeMag();showCountries();scrollTo(0,0)};
+$("#home").onclick=()=>{if(cur)closeMag();showSec("furniture");scrollTo(0,0)};
+$("#fv").onclick=()=>{if(cur)closeMag();showFav();scrollTo(0,0)};
+$("#err").onclick=()=>view==="sec"?showSec(sec):view==="fav"?showFav():doSearch($("#q").value);
+$("#q").oninput=e=>view==="cty"?showCountries(e.target.value):doSearch(e.target.value);
+document.addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&e.target.classList.contains("cv"))openMag(e.target.dataset.k);
+ if(e.key==="Enter"&&e.target.classList.contains("ctile"))e.target.click();
+ if(!cur||e.target.tagName==="INPUT")return;
+ if(e.key==="ArrowRight")go(1);if(e.key==="ArrowLeft")go(-1);if(e.key==="Escape")closeMag();
+});
+let sx=0;
+$("#rd").addEventListener("touchstart",e=>sx=e.touches[0].clientX,{passive:true});
+$("#rd").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-sx;if(cur&&Math.abs(d)>70)go(d<0?1:-1)});
+(function(){const el=$("#intro"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches,deck=$("#deck");let done=false;
+document.body.style.overflow="hidden";
+const ks=["furniture:0","fashion:0","food:0","furniture:1","fashion:1","food:1","furniture:3","fashion:3","food:3","furniture:2"];
+const bg={furniture:"#6b4a2b,#1b120a",fashion:"#7a1f3d,#1c0710",food:"#a8561b,#240f03"};
+deck.innerHTML=ks.map(k=>{const f=info(k);return `<div class="mc" style="background:linear-gradient(160deg,${bg[f.s]})"><img alt="" hidden><div class="ct"><small>${esc(f.sub)}</small><b>${esc(f.title)}</b></div></div>`}).join("");
+const cs=[...deck.children];
+cs.forEach((c,j)=>pics(info(ks[j]).q).then(r=>{if(r[0]){const im=c.querySelector("img");im.src=r[0][0];im.hidden=false}}).catch(()=>{}));
+let i=-1;
+function nx(){if(done)return;if(i>=0){cs[i].classList.remove("on");cs[i].classList.add("off")}i++;if(i<cs.length)cs[i].classList.add("on")}
+if(!rm)setTimeout(()=>{nx();const t=setInterval(()=>{if(done||i>=cs.length-1){clearInterval(t);return}nx()},650)},300);else nx();
+function end(){if(done)return;done=true;el.classList.add("out");document.body.style.overflow="";setTimeout(()=>el.remove(),900)}
+$("#skip").onclick=end;setTimeout(end,rm?1500:7000)})();
+["gesturestart","gesturechange"].forEach(t=>document.addEventListener(t,e=>e.preventDefault()));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+document.addEventListener("wheel",e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","0"].includes(e.key))e.preventDefault()});
+showSec("furniture");
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){
+ window.addEventListener("load",()=>{navigator.serviceWorker.register("/sw.js").catch(()=>{})});
+}
+</script></body></html>
